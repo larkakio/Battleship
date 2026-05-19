@@ -3,18 +3,26 @@ import { base, mainnet } from "wagmi/chains";
 import { baseAccount, injected } from "wagmi/connectors";
 import { Attribution } from "ox/erc8021";
 
-const builderCode = process.env.NEXT_PUBLIC_BUILDER_CODE;
+/**
+ * Builder Code from base.dev → Settings → Builder Codes.
+ * @see https://docs.base.org/apps/builder-codes/app-developers
+ */
+const BUILDER_CODE =
+  process.env.NEXT_PUBLIC_BUILDER_CODE ?? "bc_3epd24pz";
+
 const suffixOverride = process.env.NEXT_PUBLIC_BUILDER_CODE_SUFFIX;
 
-function resolveDataSuffix(): `0x${string}` | undefined {
+function resolveDataSuffix(): `0x${string}` {
   if (suffixOverride?.startsWith("0x")) {
     return suffixOverride as `0x${string}`;
   }
-  if (builderCode && builderCode.startsWith("bc_")) {
-    return Attribution.toDataSuffix({ codes: [builderCode] });
-  }
-  return undefined;
+  return Attribution.toDataSuffix({
+    codes: [BUILDER_CODE],
+  });
 }
+
+/** Appended to every wagmi write (e.g. checkIn) per ERC-8021 */
+export const BUILDER_DATA_SUFFIX = resolveDataSuffix();
 
 const connectors = [
   injected(),
@@ -32,7 +40,7 @@ export const config = createConfig({
     [base.id]: http(),
     [mainnet.id]: http(),
   },
-  ...(resolveDataSuffix() ? { dataSuffix: resolveDataSuffix() } : {}),
+  dataSuffix: BUILDER_DATA_SUFFIX,
 });
 
 declare module "wagmi" {

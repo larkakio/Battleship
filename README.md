@@ -31,11 +31,11 @@ Set `NEXT_PUBLIC_CHECK_IN_CONTRACT_ADDRESS` in `web/.env.local` (and Vercel env)
 
 - [x] wagmi + viem + `@base-org/account` connector
 - [x] `chains: [base, mainnet]` for network switching
-- [x] Builder code via `ox` `Attribution.toDataSuffix` on wagmi config `dataSuffix`
+- [x] Builder code `bc_3epd24pz` via `ox` `Attribution.toDataSuffix` on wagmi `dataSuffix` (all writes)
 - [x] `<meta name="base:app_id" content="6a0c03a96b7916c4b40951c4" />` in root layout
 - [x] Wallet connect sheet via `createPortal` to `document.body`
 - [x] Domain registered on [base.dev](https://base.dev) — `battleship-sooty.vercel.app`
-- [ ] Set `NEXT_PUBLIC_BUILDER_CODE` on Vercel when available
+- [x] `NEXT_PUBLIC_BUILDER_CODE=bc_3epd24pz` (Vercel env + wagmi client `dataSuffix`)
 - [ ] Verify attribution at [builder-code-checker](https://builder-code-checker.vercel.app/) after mainnet txs
 
 ## Game controls
@@ -48,7 +48,7 @@ Set `NEXT_PUBLIC_CHECK_IN_CONTRACT_ADDRESS` in `web/.env.local` (and Vercel env)
 
 - Root Directory: `web`
 - Production URL: `https://battleship-sooty.vercel.app`
-- Required env: `NEXT_PUBLIC_SITE_URL`, `NEXT_PUBLIC_BASE_APP_ID`, `NEXT_PUBLIC_CHECK_IN_CONTRACT_ADDRESS`, `NEXT_PUBLIC_CHAIN_ID=8453`
+- Required env: `NEXT_PUBLIC_SITE_URL`, `NEXT_PUBLIC_BASE_APP_ID`, `NEXT_PUBLIC_CHECK_IN_CONTRACT_ADDRESS`, `NEXT_PUBLIC_BUILDER_CODE=bc_3epd24pz`, `NEXT_PUBLIC_CHAIN_ID=8453`
 
 ## Assets
 
