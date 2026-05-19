@@ -16,11 +16,11 @@ const shareTech = Share_Tech_Mono({
 });
 
 const baseAppId =
-  process.env.NEXT_PUBLIC_BASE_APP_ID ?? "cyber-battleship-placeholder";
+  process.env.NEXT_PUBLIC_BASE_APP_ID ?? "6a0c03a96b7916c4b40951c4";
 
 export const metadata: Metadata = {
   metadataBase: new URL(
-    process.env.NEXT_PUBLIC_SITE_URL ?? "http://localhost:3000",
+    process.env.NEXT_PUBLIC_SITE_URL ?? "https://battleship-sooty.vercel.app",
   ),
   title: "Cyber Battleship",
   description:
